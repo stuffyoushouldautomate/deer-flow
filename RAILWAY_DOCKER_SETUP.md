@@ -24,25 +24,31 @@ Railway will use **NIXPACKS** builder (not Docker) because:
 2. Railway respects the builder setting in `railway.json`
 3. Dockerfiles are kept for local development only
 
-### If Railway Still Uses Docker
+### Important: Force NIXPACKS in Railway
 
-If Railway detects Dockerfiles and tries to use Docker instead of NIXPACKS:
+**Railway prioritizes Dockerfile over railway.json.** If Railway detects a Dockerfile, it will use Docker instead of NIXPACKS.
 
-1. **Option 1: Set Builder in Railway Dashboard** (Recommended)
-   - Go to your service in Railway
-   - Settings → Build → Builder
-   - Select **"NIXPACKS"** explicitly
-   - Save and redeploy
+### Solution: Set Builder Explicitly in Railway
 
-2. **Option 2: Remove Dockerfiles from Root** (Temporary)
-   - Railway prioritizes Dockerfile if found
-   - You can temporarily rename them for Railway deployment
-   - Keep them for local Docker usage
+1. Go to your Railway project dashboard
+2. For each service (Backend, Frontend, Rivet):
+   - Click on the service
+   - Go to **Settings** tab
+   - Scroll to **Build** section
+   - Set **Builder** to **"NIXPACKS"** (not "Docker")
+   - Save changes
+3. Redeploy the service
 
-3. **Option 3: Use Service Settings**
-   - In Railway service settings
-   - Set `RAILWAY_DOCKERFILE_PATH` to empty or non-existent path
-   - This forces Railway to use NIXPACKS
+This explicitly tells Railway to use NIXPACKS even if Dockerfiles exist.
+
+### Alternative: Remove Dockerfiles Temporarily
+
+If setting builder in dashboard doesn't work:
+1. Temporarily rename Dockerfiles (e.g., `Dockerfile` → `Dockerfile.local`)
+2. Deploy to Railway
+3. Rename back for local development
+
+But the recommended approach is to set the builder explicitly in Railway service settings.
 
 ## Best Practice
 
