@@ -1,6 +1,6 @@
 # Railway + Docker Setup Guide
 
-This project supports **both Docker (local) and NIXPACKS (Railway)** deployments.
+This project supports **both Docker (local) and Railpack (Railway)** deployments.
 
 ## Local Development (Docker)
 
@@ -16,17 +16,18 @@ This uses:
 - `Dockerfile` (backend)
 - `web/Dockerfile` (frontend)
 
-## Railway Deployment (NIXPACKS)
+## Railway Deployment (Railpack)
 
-Railway will use **NIXPACKS** builder (not Docker) because:
+Railway will use **Railpack** builder (not Docker) because:
 
-1. **`railway.json` files** explicitly specify `"builder": "NIXPACKS"`
+1. **`railway.json` files** explicitly specify `"builder": "RAILPACK"`
 2. Railway respects the builder setting in `railway.json`
-3. Dockerfiles are kept for local development only
+3. Railpack is Railway's modern build system (replaces deprecated NIXPACKS)
+4. Dockerfiles are kept for local development only
 
-### Important: Force NIXPACKS in Railway
+### Important: Force Railpack in Railway
 
-**Railway prioritizes Dockerfile over railway.json.** If Railway detects a Dockerfile, it will use Docker instead of NIXPACKS.
+**Railway prioritizes Dockerfile over railway.json.** If Railway detects a Dockerfile, it will use Docker instead of Railpack.
 
 ### Solution: Set Builder Explicitly in Railway
 
@@ -35,11 +36,11 @@ Railway will use **NIXPACKS** builder (not Docker) because:
    - Click on the service
    - Go to **Settings** tab
    - Scroll to **Build** section
-   - Set **Builder** to **"NIXPACKS"** (not "Docker")
+   - Set **Builder** to **"Railpack"** (not "Docker")
    - Save changes
 3. Redeploy the service
 
-This explicitly tells Railway to use NIXPACKS even if Dockerfiles exist.
+This explicitly tells Railway to use Railpack even if Dockerfiles exist.
 
 ### Alternative: Remove Dockerfiles Temporarily
 

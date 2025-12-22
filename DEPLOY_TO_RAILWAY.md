@@ -157,7 +157,7 @@ All services are configured via `railway.json` files:
 - **`rivet-server/railway.json`** - Rivet service
 
 These files tell Railway:
-- Which builder to use (NIXPACKS)
+- Which builder to use (Railpack)
 - Build commands
 - Start commands
 - Restart policies

@@ -67,7 +67,7 @@ DATABASE_URL=${{Postgres.DATABASE_URL}}
 ## 🎯 What Railway Does Automatically
 
 - ✅ Detects services from `railway.json` files
-- ✅ Builds each service using NIXPACKS
+- ✅ Builds each service using Railpack
 - ✅ Deploys services with correct ports
 - ✅ Creates public URLs for each service
 - ✅ Auto-redeploys on GitHub pushes
@@ -75,7 +75,7 @@ DATABASE_URL=${{Postgres.DATABASE_URL}}
 
 ## ⚙️ Build Configuration
 
-All services use **NIXPACKS** builder (Railway's auto-detection):
+All services use **Railpack** builder (Railway's modern build system):
 
 - **Backend**: Python 3.12+, uses `uv` package manager
 - **Frontend**: Node.js 22+, uses `pnpm` package manager

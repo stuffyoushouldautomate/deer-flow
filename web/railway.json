@@ -1,7 +1,7 @@
 {
   "$schema": "https://railway.app/railway.schema.json",
   "build": {
-    "builder": "NIXPACKS",
+    "builder": "RAILPACK",
     "buildCommand": "SKIP_ENV_VALIDATION=1 SKIP_TYPE_CHECK=true SKIP_LINT=true npm install -g pnpm && pnpm install && pnpm run build"
   },
   "deploy": {
@@ -9,5 +9,5 @@
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 10
   },
-  "$comment": "Railway will use NIXPACKS builder. Dockerfile has been renamed to Dockerfile.local to prevent Railway from using Docker."
+  "$comment": "Railway uses Railpack (replaces deprecated NIXPACKS) for zero-config builds. Railpack automatically detects Node.js/Next.js projects. Dockerfile is kept for local development."
 }
