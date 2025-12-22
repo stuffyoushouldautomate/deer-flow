@@ -9,5 +9,5 @@
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 10
   },
-  "$comment": "Railway will auto-detect this service when you connect the GitHub repository. This is the Backend service configuration. Railway will use NIXPACKS builder. Dockerfile has been renamed to Dockerfile.local to prevent Railway from using Docker."
+  "$comment": "Railway will auto-detect this service when you connect the GitHub repository. This is the Backend service configuration. Railway will use NIXPACKS builder. Dockerfiles are kept for local development via docker-compose. To force NIXPACKS in Railway, set the builder in service settings or Railway will auto-detect from railway.json."
 }
