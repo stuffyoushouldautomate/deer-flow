@@ -9,5 +9,5 @@
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 10
   },
-  "$comment": "Railway will use NIXPACKS builder. If Dockerfile exists, Railway may prefer Docker. To force NIXPACKS, ensure railway.json builder is set to NIXPACKS."
+  "$comment": "Railway will auto-detect this service when you connect the GitHub repository. This is the Backend service configuration. Railway will also auto-detect web/railway.json (Frontend) and rivet-server/railway.json (Rivet) when you connect the repo."
 }

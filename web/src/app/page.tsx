@@ -10,14 +10,16 @@ import { Ray } from "./landing/components/ray";
 import { CaseStudySection } from "./landing/sections/case-study-section";
 import { CoreFeatureSection } from "./landing/sections/core-features-section";
 import { JoinCommunitySection } from "./landing/sections/join-community-section";
+import { StatsSection } from "./landing/sections/stats-section";
 import { MultiAgentSection } from "./landing/sections/multi-agent-section";
 
 export default function HomePage() {
   return (
     <div className="flex flex-col items-center">
       <SiteHeader />
-      <main className="container flex flex-col items-center justify-center gap-32">
+      <main className="w-full flex flex-col items-center justify-center">
         <Jumbotron />
+        <StatsSection />
         <CoreFeatureSection />
         <JoinCommunitySection />
       </main>

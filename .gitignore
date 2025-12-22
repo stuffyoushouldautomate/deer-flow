@@ -46,3 +46,4 @@ mobile/node_modules/
 
 # Railway
 .railway/
+.env.bak
