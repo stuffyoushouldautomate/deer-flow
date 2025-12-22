@@ -16,15 +16,21 @@ This is the web UI for [`DeerFlow`](https://github.com/bytedance/deer-flow).
 
 ### Configuration
 
-Create a `.env` file in the project root and configure the following environment variables:
+Create a `.env.local` file in the `web/` directory and configure the following environment variables:
 
-- `NEXT_PUBLIC_API_URL`: The URL of the deer-flow API.
+- `NEXT_PUBLIC_API_URL`: The URL of the deer-flow API (backend).
+- `NEXT_PUBLIC_RIVET_URL`: The URL of the Rivet server for state management (optional, defaults to localhost:6420).
 
-It's always a good idea to start with the given example file, and edit the `.env` file with your own values:
-
+Example `.env.local`:
 ```bash
-cp .env.example .env
+# Backend API URL
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
+
+# Rivet Server URL (use your hosted Rivet server from Railway)
+NEXT_PUBLIC_RIVET_URL=https://rivet-production-46c4.up.railway.app
 ```
+
+For production deployment on Railway, these variables should be set in the Railway service environment variables.
 
 ## How to Install
 

@@ -57,9 +57,9 @@ export function Jumbotron() {
         </div>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+        <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Button 
-            className="group relative text-base md:text-lg px-8 py-6 h-auto font-medium tracking-wide bg-foreground text-background hover:bg-foreground/90 transition-all duration-300 rounded-full shadow-lg hover:shadow-2xl hover:scale-105" 
+            className="group relative h-11 px-7 text-sm md:h-12 md:px-8 md:text-base font-medium tracking-wide bg-foreground text-background hover:bg-foreground/90 transition-all duration-300 rounded-2xl shadow-md hover:shadow-lg" 
             size="lg" 
             asChild
           >
@@ -73,7 +73,7 @@ export function Jumbotron() {
           
           <Button 
             variant="outline"
-            className="text-base md:text-lg px-8 py-6 h-auto font-medium tracking-wide border-2 border-border/50 bg-background/50 backdrop-blur-sm hover:bg-background/80 transition-all duration-300 rounded-full"
+            className="h-11 px-7 text-sm md:h-12 md:px-8 md:text-base font-medium tracking-wide border border-border/60 bg-background/60 backdrop-blur-sm hover:bg-background/80 transition-all duration-300 rounded-2xl"
             size="lg"
             asChild
           >

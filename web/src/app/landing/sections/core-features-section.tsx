@@ -52,8 +52,7 @@ export function CoreFeatureSection() {
                 key={feature.name}
                 className="group relative overflow-hidden rounded-2xl border border-border/40 bg-gradient-to-br from-card/80 to-card/40 p-8 backdrop-blur-sm transition-all duration-500 hover:border-border hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1"
                 style={{
-                  // Use transitionDelay so the hover transition staggers correctly.
-                  transitionDelay: `${index * 100}ms`,
+                  animationDelay: `${index * 100}ms`,
                 }}
               >
                 {/* Gradient Overlay on Hover */}

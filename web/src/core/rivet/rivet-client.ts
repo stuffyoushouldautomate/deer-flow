@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { createClient } from "rivetkit/client";
+import { env } from "~/env";
 
 export type ResearchStatus = "idle" | "coordinating" | "planning" | "researching" | "reporting" | "complete";
 
@@ -26,10 +27,11 @@ export interface ResearchSessionState {
   autoAcceptedPlan: boolean;
 }
 
-// Get Rivet URL from environment or use default
+// Get Rivet URL from validated environment or use default
 const getRivetUrl = () => {
   if (typeof window === "undefined") return "http://localhost:6420";
-  return process.env.NEXT_PUBLIC_RIVET_URL || "http://localhost:6420";
+  // Use validated env variable, fallback to localhost for development
+  return env.NEXT_PUBLIC_RIVET_URL || "http://localhost:6420";
 };
 
 const RIVET_URL = getRivetUrl();
