@@ -1,38 +1,24 @@
-# Railway ignore file - exclude files from deployment
-node_modules/
-.next/
-.venv/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-*.so
-*.egg
-*.egg-info/
-dist/
-build/
+# Railway ignore file
+# Files to ignore when Railway builds
+
+# Dockerfile - Railway should use NIXPACKS instead
+# Uncomment the line below if Railway keeps trying to use Docker
+# Dockerfile
+
+# Local development files
 .env
 .env.local
-.env.*.local
 *.log
-.DS_Store
+__pycache__/
+*.pyc
+.python-version
+
+# Build artifacts
+dist/
+build/
+.next/
+node_modules/
+
+# IDE files
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-coverage/
-.nyc_output/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-*.md
-!README.md
-docs/
-examples/
-tests/
-mobile/
-.git/
-.gitignore
-
