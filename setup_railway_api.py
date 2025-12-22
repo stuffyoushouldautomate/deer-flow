@@ -10,8 +10,10 @@ import os
 import requests
 from typing import Optional, Dict, List
 
-RAILWAY_TOKEN = os.getenv("RAILWAY_TOKEN", "b71579c7-c0b9-446a-bbe9-a37eafdf7c60")
-PROJECT_ID = "5692fd17-8c76-40da-b5a0-b97ebd610c0a"
+# Railway token and project ID must be provided via environment variables.
+# This avoids hardcoding sensitive credentials in the script.
+RAILWAY_TOKEN = os.getenv("RAILWAY_TOKEN")
+PROJECT_ID = os.getenv("RAILWAY_PROJECT_ID")
 API_URL = "https://api.railway.app/graphql/v2"
 
 def railway_query(query: str) -> Dict:
@@ -164,6 +166,11 @@ def main():
     print("🚂 Railway Setup Script")
     print("=" * 50)
     print()
+
+    if not RAILWAY_TOKEN or not PROJECT_ID:
+        print("❌ RAILWAY_TOKEN and RAILWAY_PROJECT_ID environment variables are required.")
+        print("   Do not hardcode Railway credentials in scripts.")
+        sys.exit(1)
     
     # Step 1: Get environment
     env_id = get_environments()
@@ -261,7 +268,8 @@ def main():
     rivet_vars = {
         "PORT": "6420",
         "RIVET__NAMESPACE": "trade",
-        "RIVET__AUTH__ADMIN_TOKEN": "sABd1w7MdcmmPHAPnW7c1ceVtDP3RlmeMlOBceRpsXD",
+        # Do not commit real admin tokens. Configure this in Railway dashboard.
+        "RIVET__AUTH__ADMIN_TOKEN": "YOUR_RIVET_ADMIN_TOKEN_HERE",
     }
     
     for name, value in rivet_vars.items():

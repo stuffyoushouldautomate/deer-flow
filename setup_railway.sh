@@ -5,8 +5,10 @@
 
 set -e
 
-RAILWAY_TOKEN="${RAILWAY_TOKEN:-b71579c7-c0b9-446a-bbe9-a37eafdf7c60}"
-PROJECT_ID="5692fd17-8c76-40da-b5a0-b97ebd610c0a"
+# Railway token and project ID must be provided via environment variables.
+# This avoids hardcoding sensitive credentials in the script.
+RAILWAY_TOKEN="${RAILWAY_TOKEN:?RAILWAY_TOKEN environment variable is required (Railway API token).}"
+PROJECT_ID="${RAILWAY_PROJECT_ID:?RAILWAY_PROJECT_ID environment variable is required (Railway project ID).}"
 API_URL="https://api.railway.app/graphql/v2"
 
 echo "🚂 Railway Setup Script"
@@ -149,10 +151,12 @@ upsert_variable "$FRONTEND_SERVICE" "$ENV_ID" "SKIP_LINT" "true"
 echo ""
 
 # Set Rivet variables
+# NOTE: Do not hardcode real admin tokens here. Set RIVET__AUTH__ADMIN_TOKEN
+# in Railway dashboard or pass a value via environment variables.
 echo "Step 5: Setting Rivet environment variables..."
 upsert_variable "$RIVET_SERVICE" "$ENV_ID" "PORT" "6420"
 upsert_variable "$RIVET_SERVICE" "$ENV_ID" "RIVET__NAMESPACE" "trade"
-upsert_variable "$RIVET_SERVICE" "$ENV_ID" "RIVET__AUTH__ADMIN_TOKEN" "sABd1w7MdcmmPHAPnW7c1ceVtDP3RlmeMlOBceRpsXD"
+upsert_variable "$RIVET_SERVICE" "$ENV_ID" "RIVET__AUTH__ADMIN_TOKEN" "YOUR_RIVET_ADMIN_TOKEN_HERE"
 echo ""
 
 echo "✅ Environment variables set!"
