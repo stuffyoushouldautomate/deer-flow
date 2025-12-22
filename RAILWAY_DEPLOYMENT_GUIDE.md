@@ -43,9 +43,21 @@ APP_ENV=production
 NEXT_PUBLIC_API_URL=https://your-backend-service.up.railway.app/api
 ALLOWED_ORIGINS=https://your-frontend-service.up.railway.app
 
+# LLM Configuration (Google AI Studio - recommended for Railway)
+BASIC_MODEL__platform=google_aistudio
+BASIC_MODEL__model=gemini-2.5-flash
+BASIC_MODEL__api_key=your_google_ai_api_key_here
+# Get API key from: https://aistudio.google.com/app/apikey
+
+# Alternative: Use OpenAI or other providers
+# BASIC_MODEL__base_url=https://api.openai.com/v1
+# BASIC_MODEL__model=gpt-4
+# BASIC_MODEL__api_key=your_openai_api_key
+
 # Search API
 SEARCH_API=tavily
-TAVILY_API_KEY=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
+TAVILY_API_KEY=your_tavily_api_key_here
+# Get API key from: https://app.tavily.com/home
 
 # RAG Provider
 RAG_PROVIDER=qdrant

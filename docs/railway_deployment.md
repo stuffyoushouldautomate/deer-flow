@@ -124,9 +124,22 @@ APP_ENV=production
 NEXT_PUBLIC_API_URL=https://your-backend-service.up.railway.app/api
 ALLOWED_ORIGINS=https://your-frontend-service.up.railway.app
 
+# LLM Configuration (Google AI Studio - recommended)
+# Use double underscore format: BASIC_MODEL__{key}
+BASIC_MODEL__platform=google_aistudio
+BASIC_MODEL__model=gemini-2.5-flash
+BASIC_MODEL__api_key=your_google_ai_api_key_here
+# Get API key from: https://aistudio.google.com/app/apikey
+
+# Alternative: Use OpenAI via environment variables
+# BASIC_MODEL__base_url=https://api.openai.com/v1
+# BASIC_MODEL__model=gpt-4o
+# BASIC_MODEL__api_key=your_openai_api_key
+
 # Search API
 SEARCH_API=tavily
-TAVILY_API_KEY=your-tavily-key
+TAVILY_API_KEY=your_tavily_api_key_here
+# Get API key from: https://app.tavily.com/home
 
 # Rivet Integration
 ENABLE_RIVET=true
