@@ -1,9 +1,12 @@
 # Railway ignore file
 # Files to ignore when Railway builds
 
-# Dockerfile - Railway should use NIXPACKS instead
-# Uncomment the line below if Railway keeps trying to use Docker
-# Dockerfile
+# Dockerfiles - Railway should use NIXPACKS instead
+# Railway will use Docker if it finds a Dockerfile, so we ignore them
+Dockerfile
+Dockerfile.local
+web/Dockerfile
+rivet-server/Dockerfile
 
 # Local development files
 .env
