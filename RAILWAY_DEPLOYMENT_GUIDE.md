@@ -11,11 +11,13 @@
 
 1. Go to Railway Dashboard: https://railway.com/project/5692fd17-8c76-40da-b5a0-b97ebd610c0a
 2. Click **"New"** → **"GitHub Repo"**
-3. Select your repository
+3. Select your repository: `stuffyoushouldautomate/deer-flow`
 4. Railway will automatically detect 3 services from `railway.json` files:
-   - **Backend** (from root `railway.json`)
-   - **Frontend** (from `web/railway.json`)
-   - **Rivet Server** (from `rivet-server/railway.json`)
+   - **Backend** (from root `railway.json` - uses NIXPACKS builder)
+   - **Frontend** (from `web/railway.json` - uses NIXPACKS builder)
+   - **Rivet Server** (from `rivet-server/railway.json` - uses NIXPACKS builder)
+
+**Note**: Railway uses NIXPACKS builder (not Docker) as specified in `railway.json`. The Dockerfile has been renamed to `Dockerfile.local` for local Docker usage only.
 
 ### Option 2: Manual Service Creation via Dashboard
 
