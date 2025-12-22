@@ -5,7 +5,7 @@ import json
 import logging
 import uuid
 from datetime import datetime
-from typing import List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import psycopg
 from langgraph.store.memory import InMemoryStore
@@ -13,6 +13,7 @@ from psycopg.rows import dict_row
 from pymongo import MongoClient
 
 from src.config.loader import get_bool_env, get_str_env
+from src.integrations.automem import store_chat_in_automem
 
 
 class ChatStreamManager:
@@ -227,6 +228,35 @@ class ChatStreamManager:
                     self.logger.error(
                         f"Error cleaning up memory store for thread {thread_id}: {e}"
                     )
+                
+                # Also store in AutoMem for fine-tuning (async, non-blocking)
+                # Note: This runs in background thread to avoid blocking
+                try:
+                    import threading
+                    # Format messages for AutoMem (convert string messages to dict format)
+                    automem_messages = self._format_messages_for_automem(messages, thread_id)
+                    
+                    def store_async():
+                        import asyncio
+                        try:
+                            loop = asyncio.new_event_loop()
+                            asyncio.set_event_loop(loop)
+                            loop.run_until_complete(
+                                store_chat_in_automem(
+                                    thread_id,
+                                    automem_messages,
+                                    metadata={"source": "chat_stream", "storage_time": datetime.now().isoformat()}
+                                )
+                            )
+                            loop.close()
+                        except Exception as e:
+                            self.logger.warning(f"Failed to store in AutoMem (non-critical): {e}")
+                    
+                    # Run in background thread
+                    thread = threading.Thread(target=store_async, daemon=True)
+                    thread.start()
+                except Exception as e:
+                    self.logger.warning(f"Failed to initiate AutoMem storage (non-critical): {e}")
 
             return success
 
@@ -235,6 +265,45 @@ class ChatStreamManager:
                 f"Error persisting conversation for thread {thread_id}: {e}"
             )
             return False
+
+    def _format_messages_for_automem(
+        self, messages: List[str], thread_id: str
+    ) -> List[Dict[str, Any]]:
+        """Format string messages for AutoMem storage."""
+        formatted = []
+        current_role = "user"  # Start with user message
+        
+        for msg in messages:
+            # Try to detect role from message content
+            # This is a simple heuristic - you may want to improve this
+            if msg.startswith("event:") or msg.startswith("data:"):
+                # Skip event stream formatting
+                continue
+            
+            # Parse JSON if message is JSON-formatted
+            try:
+                import json
+                parsed = json.loads(msg)
+                if isinstance(parsed, dict):
+                    role = parsed.get("role", current_role)
+                    content = parsed.get("content", msg)
+                else:
+                    role = current_role
+                    content = msg
+            except:
+                role = current_role
+                content = msg
+            
+            formatted.append({
+                "role": role,
+                "content": content,
+                "timestamp": datetime.now().isoformat(),
+            })
+            
+            # Alternate roles for next message
+            current_role = "assistant" if current_role == "user" else "user"
+        
+        return formatted
 
     def _persist_to_mongodb(self, thread_id: str, messages: List[str]) -> bool:
         """Persist conversation to MongoDB."""

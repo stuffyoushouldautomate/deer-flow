@@ -1,7 +1,6 @@
 // Copyright (c) 2025 Bytedance Ltd. and/or its affiliates
 // SPDX-License-Identifier: MIT
 
-import { GithubFilled } from "@ant-design/icons";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from 'next-intl';
@@ -16,69 +15,43 @@ export function Jumbotron() {
   const tCommon = useTranslations('common');
   
   return (
-    <section className="flex h-[95vh] w-full flex-col items-center justify-center pb-15">
+    <section className="flex min-h-[95vh] w-full flex-col items-center justify-center pb-15 bg-gradient-to-b from-background via-background/95 to-background">
       <FlickeringGrid
-        id="deer-hero-bg"
+        id="trade-hero-bg"
         className={`absolute inset-0 z-0 [mask-image:radial-gradient(800px_circle_at_center,white,transparent)]`}
         squareSize={4}
         gridGap={4}
-        color="#60A5FA"
-        maxOpacity={0.133}
-        flickerChance={0.1}
+        color="#D4AF37"
+        maxOpacity={0.05}
+        flickerChance={0.03}
       />
-      <FlickeringGrid
-        id="deer-hero"
-        className="absolute inset-0 z-0 translate-y-[2vh] mask-[url(/images/deer-hero.svg)] mask-size-[100vw] mask-center mask-no-repeat md:mask-size-[72vh]"
-        squareSize={3}
-        gridGap={6}
-        color="#60A5FA"
-        maxOpacity={0.64}
-        flickerChance={0.12}
-      />
-      <div className="relative z-10 flex flex-col items-center justify-center gap-12">
-        <h1 className="text-center text-4xl font-bold md:text-6xl">
-          <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-            {t('title')}{" "}
-          </span>
-          <AuroraText>{t('subtitle')}</AuroraText>
-        </h1>
-        <p className="max-w-4xl p-2 text-center text-sm opacity-85 md:text-2xl">
-          {t('description')}
-        </p>
-        <div className="flex gap-6">
-          <Button className="hidden text-lg md:flex md:w-42" size="lg" asChild>
+      <div className="relative z-10 flex flex-col items-center justify-center gap-12 px-4">
+        <div className="text-center space-y-6">
+          <h1 className="text-center text-5xl font-serif font-light tracking-tight md:text-7xl lg:text-8xl">
+            <span className="bg-gradient-to-r from-foreground via-foreground/90 to-foreground/70 bg-clip-text text-transparent">
+              {t('title')}{" "}
+            </span>
+            <AuroraText className="font-serif">{t('subtitle')}</AuroraText>
+          </h1>
+          <p className="max-w-3xl mx-auto p-2 text-center text-base opacity-80 md:text-xl font-light leading-relaxed">
+            {t('description')}
+          </p>
+        </div>
+        <div className="flex gap-4 mt-4">
+          <Button 
+            className="text-base md:text-lg px-10 py-7 h-auto font-light tracking-wide bg-foreground text-background hover:bg-foreground/90 transition-all rounded-full shadow-lg hover:shadow-xl" 
+            size="lg" 
+            asChild
+          >
             <Link
-              target={
-                env.NEXT_PUBLIC_STATIC_WEBSITE_ONLY ? "_blank" : undefined
-              }
-              href={
-                env.NEXT_PUBLIC_STATIC_WEBSITE_ONLY
-                  ? "https://github.com/bytedance/deer-flow"
-                  : "/chat"
-              }
+              href={env.NEXT_PUBLIC_STATIC_WEBSITE_ONLY ? "#" : "/chat"}
             >
-              {tCommon('getStarted')} <ChevronRight />
+              {tCommon('getStarted')} <ChevronRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
-          {!env.NEXT_PUBLIC_STATIC_WEBSITE_ONLY && (
-            <Button
-              className="w-42 text-lg"
-              size="lg"
-              variant="outline"
-              asChild
-            >
-              <Link
-                href="https://github.com/bytedance/deer-flow"
-                target="_blank"
-              >
-                <GithubFilled />
-                {tCommon('learnMore')}
-              </Link>
-            </Button>
-          )}
         </div>
       </div>
-      <div className="absolute bottom-8 flex text-xs opacity-50">
+      <div className="absolute bottom-12 flex text-xs opacity-40 font-light tracking-wide">
         <p>{t('footnote')}</p>
       </div>
     </section>

@@ -16,10 +16,8 @@ export default function HomePage() {
   return (
     <div className="flex flex-col items-center">
       <SiteHeader />
-      <main className="container flex flex-col items-center justify-center gap-56">
+      <main className="container flex flex-col items-center justify-center gap-32">
         <Jumbotron />
-        <CaseStudySection />
-        <MultiAgentSection />
         <CoreFeatureSection />
         <JoinCommunitySection />
       </main>

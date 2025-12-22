@@ -27,14 +27,14 @@ export function ConversationStarter({
     >
       {/* Spacer for flex layout - pushes Welcome to center */}
       <div />
-      <div className="pointer-events-none flex items-center justify-center">
-        <Welcome className="pointer-events-auto mt-14 mb-5 w-[75%]" />
+      <div className="pointer-events-none flex items-center justify-center w-full">
+        <Welcome className="pointer-events-auto mt-14 mb-5 w-full max-w-2xl" />
       </div>
-      <ul className="mb-6 flex flex-wrap">
+      <ul className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3 px-2 w-full max-w-4xl">
         {questions.map((question, index) => (
           <motion.li
             key={`${index}-${question}`}
-            className="flex w-1/2 shrink-0 p-2 active:scale-105"
+            className="flex active:scale-105"
             style={{ transition: "all 0.2s ease-out" }}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

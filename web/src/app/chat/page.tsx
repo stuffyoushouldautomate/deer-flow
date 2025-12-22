@@ -3,46 +3,28 @@
 
 "use client";
 
-import { GithubOutlined } from "@ant-design/icons";
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
 import { Suspense } from "react";
-
-import { Button } from "~/components/ui/button";
 
 import { Logo } from "../../components/deer-flow/logo";
 import { ThemeToggle } from "../../components/deer-flow/theme-toggle";
-import { Tooltip } from "../../components/deer-flow/tooltip";
 import { SettingsDialog } from "../settings/dialogs/settings-dialog";
 
 const Main = dynamic(() => import("./main"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center">
-      Loading DeerFlow...
+      Loading Trade™...
     </div>
   ),
 });
 
 export default function HomePage() {
-  const t = useTranslations("chat.page");
-
   return (
-    <div className="flex h-screen w-screen justify-center overscroll-none">
-      <header className="fixed top-0 left-0 flex h-12 w-full items-center justify-between px-4">
-        <Logo />
-        <div className="flex items-center">
-          <Tooltip title={t("starOnGitHub")}>
-            <Button variant="ghost" size="icon" asChild>
-              <Link
-                href="https://github.com/bytedance/deer-flow"
-                target="_blank"
-              >
-                <GithubOutlined />
-              </Link>
-            </Button>
-          </Tooltip>
+    <div className="flex h-screen w-screen justify-center overscroll-none safe-area-inset">
+      <header className="fixed top-0 left-0 z-50 flex h-14 w-full items-center justify-between border-b border-border/40 bg-background/80 backdrop-blur-sm px-3 sm:px-6 safe-area-top">
+        <Logo className="text-lg sm:text-xl" />
+        <div className="flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
           <Suspense>
             <SettingsDialog />

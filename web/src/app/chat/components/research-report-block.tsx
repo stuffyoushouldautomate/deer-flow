@@ -3,10 +3,11 @@
 
 import { useCallback, useRef } from "react";
 
-import { LoadingAnimation } from "~/components/deer-flow/loading-animation";
+import { DeepResearchLoader } from "~/components/deer-flow/deep-research-loader";
 import { Markdown } from "~/components/deer-flow/markdown";
 import ReportEditor from "~/components/editor";
 import { useReplay } from "~/core/replay";
+import { useRivetSession } from "~/core/rivet/use-rivet-session";
 import { useMessage, useStore } from "~/core/store";
 import { cn } from "~/lib/utils";
 
@@ -22,6 +23,7 @@ export function ResearchReportBlock({
 }) {
   const message = useMessage(messageId);
   const { isReplay } = useReplay();
+  const { sessionState, status: rivetStatus } = useRivetSession();
   const handleMarkdownChange = useCallback(
     (markdown: string) => {
       if (message) {
@@ -64,7 +66,13 @@ export function ResearchReportBlock({
           <Markdown animated checkLinkCredibility>
             {message?.content}
           </Markdown>
-          {message?.isStreaming && <LoadingAnimation className="my-12" />}
+          {message?.isStreaming && (
+            <DeepResearchLoader 
+              className="my-12" 
+              rivetStatus={rivetStatus}
+              sessionState={sessionState}
+            />
+          )}
         </>
       )}
     </div>

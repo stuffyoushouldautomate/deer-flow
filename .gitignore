@@ -16,9 +16,14 @@ venv/
 
 # Environment variables
 .env
+.env.local
+.env.*.local
 
 # user conf
 conf.yaml
+
+# Railway
+.railway/
 
 .idea/
 .langgraph_api/
@@ -30,3 +35,14 @@ coverage/
 
 # Temporary PPT content files
 ppt_content_*.md
+
+# Build outputs
+web/.next/
+web/out/
+rivet-server/dist/
+rivet-server/node_modules/
+web/node_modules/
+mobile/node_modules/
+
+# Railway
+.railway/

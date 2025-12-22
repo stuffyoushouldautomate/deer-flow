@@ -14,8 +14,11 @@ import {
 import { useTranslations } from "next-intl";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 
+import { DeepResearchLoader } from "~/components/deer-flow/deep-research-loader";
 import { LoadingAnimation } from "~/components/deer-flow/loading-animation";
 import { Markdown } from "~/components/deer-flow/markdown";
+import { PlanLoading } from "~/components/deer-flow/plan-loading";
+import { useRivetSession } from "~/core/rivet/use-rivet-session";
 import { RainbowText } from "~/components/deer-flow/rainbow-text";
 import { RollingText } from "~/components/deer-flow/rolling-text";
 import {
@@ -36,7 +39,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "~/components/ui/collapsible";
-import type { Message, Option } from "~/core/messages";
+import type { Message, Option, ResponseOption } from "~/core/messages";
+import { ResponseOptions } from "~/components/deer-flow/response-options";
 import {
   closeResearch,
   openResearch,
@@ -74,6 +78,28 @@ export function MessageListView({
   const ongoingResearchIsOpen = useStore(
     (state) => state.ongoingResearchId === state.openResearchId,
   );
+  const researchIds = useStore((state) => state.researchIds);
+  const messages = useStore((state) => state.messages);
+  
+  // Get Rivet session state for real-time status
+  const { sessionState, status: rivetStatus } = useRivetSession();
+  
+  // Check if there's a plan that's been approved (research has started)
+  // Research has started if: there are research IDs OR there's a completed plan OR Rivet says we're past planning
+  const hasApprovedPlan = useMemo(() => {
+    if (researchIds.length > 0) return true; // Research has definitely started
+    
+    // Check Rivet status - if we're past planning, research has started
+    if (rivetStatus && rivetStatus !== "idle" && rivetStatus !== "coordinating" && rivetStatus !== "planning") {
+      return true;
+    }
+    
+    // Check if there's a completed plan (not streaming, has content)
+    return messageIds.some(id => {
+      const msg = messages.get(id);
+      return msg?.agent === "planner" && msg?.content && !msg?.isStreaming;
+    });
+  }, [messageIds, researchIds, messages, rivetStatus]);
 
   const handleToggleResearch = useCallback(() => {
     // Fix the issue where auto-scrolling to the bottom
@@ -109,8 +135,13 @@ export function MessageListView({
         ))}
         <div className="flex h-8 w-full shrink-0"></div>
       </ul>
-      {responding && (noOngoingResearch || !ongoingResearchIsOpen) && (
-        <LoadingAnimation className="ml-4" />
+      {/* Only show deep research loader after plan is approved and research has started */}
+      {responding && hasApprovedPlan && (noOngoingResearch || !ongoingResearchIsOpen) && (
+        <DeepResearchLoader 
+          className="ml-4" 
+          rivetStatus={rivetStatus}
+          sessionState={sessionState}
+        />
       )}
     </ScrollContainer>
   );
@@ -151,26 +182,36 @@ function MessageListItem({
     ) {
       let content: React.ReactNode;
       if (message.agent === "planner") {
-        content = (
-          <div className="w-full px-4">
-            <PlanCard
-              message={message}
-              waitForFeedback={waitForFeedback}
-              interruptMessage={interruptMessage}
-              onFeedback={onFeedback}
-              onSendMessage={onSendMessage}
-            />
-          </div>
-        );
+        // Show loading state while plan is being generated
+        const hasContent = Boolean(message.content && message.content.trim() !== "");
+        if (!hasContent && message.isStreaming) {
+          content = (
+            <div className="w-full px-2 sm:px-4">
+              <PlanLoading />
+            </div>
+          );
+        } else {
+          content = (
+            <div className="w-full px-2 sm:px-4">
+              <PlanCard
+                message={message}
+                waitForFeedback={waitForFeedback}
+                interruptMessage={interruptMessage}
+                onFeedback={onFeedback}
+                onSendMessage={onSendMessage}
+              />
+            </div>
+          );
+        }
       } else if (message.agent === "podcast") {
         content = (
-          <div className="w-full px-4">
+          <div className="w-full px-2 sm:px-4">
             <PodcastCard message={message} />
           </div>
         );
       } else if (startOfResearch) {
         content = (
-          <div className="w-full px-4">
+          <div className="w-full px-2 sm:px-4">
             <ResearchCard
               researchId={message.id}
               onToggleResearch={onToggleResearch}
@@ -181,7 +222,7 @@ function MessageListItem({
         content = message.content ? (
           <div
             className={cn(
-              "flex w-full px-4",
+              "flex w-full px-2 sm:px-4",
               message.role === "user" && "justify-end",
               className,
             )}
@@ -192,10 +233,24 @@ function MessageListItem({
                   className={cn(
                     message.role === "user" &&
                       "prose-invert not-dark:text-secondary dark:text-inherit",
+                    "prose-img:my-6 prose-img:rounded-lg prose-img:border prose-img:border-border/40 prose-img:shadow-lg"
                   )}
                 >
                   {message?.content}
                 </Markdown>
+                {/* Response options for assistant messages */}
+                {message.role === "assistant" && 
+                 message.responseOptions && 
+                 message.responseOptions.length > 0 && 
+                 !message.isStreaming && (
+                  <ResponseOptions
+                    options={message.responseOptions}
+                    onSelect={(option) => {
+                      onSendMessage?.(option.value);
+                    }}
+                    className="mt-4"
+                  />
+                )}
               </div>
             </MessageBubble>
           </div>

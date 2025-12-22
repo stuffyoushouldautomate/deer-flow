@@ -69,6 +69,18 @@ export function mergeMessage(message: Message, event: ChatEvent) {
         }
       });
     }
+    // Parse response options from content if not already set
+    if (!message.responseOptions && message.content) {
+      const { parseResponseOptionsFromContent } = require("../utils/parse-response-options");
+      const parsedOptions = parseResponseOptionsFromContent(message.content);
+      if (parsedOptions.length > 0) {
+        message.responseOptions = parsedOptions;
+      }
+    }
+  }
+  // Handle responseOptions from backend stream
+  if (event.data.response_options && Array.isArray(event.data.response_options)) {
+    message.responseOptions = event.data.response_options;
   }
   return deepClone(message);
 }

@@ -54,7 +54,8 @@ from src.server.rag_request import (
     RAGResourceRequest,
     RAGResourcesResponse,
 )
-from src.tools import VolcengineTTS
+from src.server.automem_request import router as automem_router
+from src.tools import ElevenLabsTTS, VolcengineTTS
 from src.utils.json_utils import sanitize_args
 from src.utils.log_sanitizer import (
     sanitize_agent_name,
@@ -97,6 +98,9 @@ app.add_middleware(
 # Load examples into RAG providers if configured
 load_milvus_examples()
 load_qdrant_examples()
+
+# Register AutoMem router
+app.include_router(automem_router)
 
 in_memory_store = InMemoryStore()
 graph = build_graph_with_memory()
@@ -507,6 +511,18 @@ async def _stream_graph_events(
         )
 
 
+async def _initialize_rivet_session(thread_id: str, topic: str, locale: str = "en-US"):
+    """Initialize Rivet session if enabled."""
+    try:
+        from src.integrations.rivet_client import get_rivet_client
+        rivet_client = get_rivet_client()
+        if rivet_client:
+            await rivet_client.initialize_session(thread_id, topic, locale)
+            logger.info(f"Initialized Rivet session for thread {thread_id}")
+    except Exception as e:
+        logger.warning(f"Failed to initialize Rivet session: {e}")
+
+
 async def _astream_workflow_generator(
     messages: List[dict],
     thread_id: str,
@@ -555,6 +571,9 @@ async def _astream_workflow_generator(
     clarified_research_topic = clarified_topic or latest_message_content
     safe_topic = sanitize_user_content(clarified_research_topic)
     logger.debug(f"[{safe_thread_id}] Clarified research topic: {safe_topic}")
+
+    # Initialize Rivet session if enabled
+    await _initialize_rivet_session(thread_id, clarified_research_topic, locale)
 
     # Prepare workflow input
     logger.debug(f"[{safe_thread_id}] Preparing workflow input")
@@ -688,10 +707,59 @@ def _make_event(event_type: str, data: dict[str, any]):
 
 @app.post("/api/tts")
 async def text_to_speech(request: TTSRequest):
-    """Convert text to speech using volcengine TTS API."""
+    """Convert text to speech using ElevenLabs TTS API (or Volcengine if configured)."""
+    # Check for ElevenLabs first (preferred)
+    elevenlabs_api_key = get_str_env("ELEVENLABS_API_KEY", "")
+    if elevenlabs_api_key:
+        try:
+            voice_id = get_str_env("ELEVENLABS_VOICE_ID", "")
+            model = get_str_env("ELEVENLABS_MODEL", "eleven_multilingual_v2")
+
+            tts_client = ElevenLabsTTS(
+                api_key=elevenlabs_api_key,
+                voice_id=voice_id if voice_id else None,
+                model=model,
+            )
+            # Call the TTS API
+            result = tts_client.text_to_speech(
+                text=request.text[:5000],  # ElevenLabs supports longer text
+                encoding=request.encoding,
+                speed_ratio=request.speed_ratio,
+                volume_ratio=request.volume_ratio,
+                pitch_ratio=request.pitch_ratio,
+                text_type=request.text_type,
+                with_frontend=request.with_frontend,
+                frontend_type=request.frontend_type,
+            )
+
+            if not result["success"]:
+                raise HTTPException(status_code=500, detail=str(result["error"]))
+
+            # Decode the base64 audio data
+            audio_data = base64.b64decode(result["audio_data"])
+
+            # Return the audio file
+            return Response(
+                content=audio_data,
+                media_type=f"audio/{request.encoding}",
+                headers={
+                    "Content-Disposition": (
+                        f"attachment; filename=tts_output.{request.encoding}"
+                    )
+                },
+            )
+
+        except Exception as e:
+            logger.exception(f"Error in ElevenLabs TTS endpoint: {str(e)}")
+            raise HTTPException(status_code=500, detail=INTERNAL_SERVER_ERROR_DETAIL)
+
+    # Fallback to Volcengine if ElevenLabs is not configured
     app_id = get_str_env("VOLCENGINE_TTS_APPID", "")
     if not app_id:
-        raise HTTPException(status_code=400, detail="VOLCENGINE_TTS_APPID is not set")
+        raise HTTPException(
+            status_code=400,
+            detail="Either ELEVENLABS_API_KEY or VOLCENGINE_TTS_APPID must be set",
+        )
     access_token = get_str_env("VOLCENGINE_TTS_ACCESS_TOKEN", "")
     if not access_token:
         raise HTTPException(

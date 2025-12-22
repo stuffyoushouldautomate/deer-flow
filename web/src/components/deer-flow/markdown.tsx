@@ -44,8 +44,18 @@ export function Markdown({
         </Link>
       ),
       img: ({ src, alt }) => (
-        <a href={src as string} target="_blank" rel="noopener noreferrer">
-          <Image className="rounded" src={src as string} alt={alt ?? ""} />
+        <a 
+          href={src as string} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="block my-4 group"
+        >
+          <Image 
+            className="rounded-lg border border-border/40 shadow-lg transition-all duration-300 group-hover:shadow-xl group-hover:scale-[1.02] max-w-full h-auto" 
+            imageClassName="rounded-lg"
+            src={src as string} 
+            alt={alt ?? ""} 
+          />
         </a>
       ),
     };

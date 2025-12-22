@@ -13,12 +13,34 @@ import { ThemeProviderWrapper } from "~/components/deer-flow/theme-provider-wrap
 import { env } from "~/env";
 
 import { Toaster } from "../components/deer-flow/toaster";
+import { ServiceWorkerRegistration } from "./sw-register";
 
 export const metadata: Metadata = {
-  title: "🦌 DeerFlow",
+  title: "Trade Pro - Market Research",
   description:
-    "Deep Exploration and Efficient Research, an AI tool that combines language models with specialized tools for research tasks.",
-  icons: [{ rel: "icon", url: "/favicon.ico" }],
+    "Your premium market research assistant for trading card games. Get comprehensive insights, price analysis, and market trends to make informed collecting decisions.",
+  icons: [
+    { rel: "icon", url: "/trade-logo-DWZod7tm.png" },
+    { rel: "apple-touch-icon", url: "/trade-logo-DWZod7tm.png" },
+  ],
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Trade Pro",
+  },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  viewportFit: "cover" as const,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 const geist = Geist({
@@ -48,6 +70,7 @@ export default async function RootLayout({
         </Script>
       </head>
       <body className="bg-app">
+        <ServiceWorkerRegistration />
         <NextIntlClientProvider messages={messages}>
           <ThemeProviderWrapper>{children}</ThemeProviderWrapper>
           <Toaster />

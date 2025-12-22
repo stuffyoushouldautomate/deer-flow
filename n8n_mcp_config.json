@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "n8n-trade": {
+      "url": "https://n8n-production-3ccd.up.railway.app/mcp/trade",
+      "transport": "streamable_http",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3YWQ5Njk5YS05ZTUzLTQyNzgtYjM3Zi01MTJlZTgwZDIyMDgiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzY2MjkyMjQyfQ.wzEf63h9m9inVwZQQLuxHY0sYmkjVJnmBwsZut8whN0"
+      }
+    }
+  }
+}
+

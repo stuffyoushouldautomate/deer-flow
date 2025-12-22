@@ -1,0 +1,24 @@
+{
+  "name": "trade-pro-rivet-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "prestart": "npm run build"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.12.0",
+    "@hono/node-ws": "^1.2.0",
+    "hono": "^4.6.0",
+    "rivetkit": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

@@ -21,6 +21,7 @@ export interface Message {
   reasoningContentChunks?: string[];
   toolCalls?: ToolCallRuntime[];
   options?: Option[];
+  responseOptions?: Array<ResponseOption>; // Quick reply options for user to click
   finishReason?: "stop" | "interrupt" | "tool_calls";
   interruptFeedback?: string;
   resources?: Array<Resource>;
@@ -29,6 +30,12 @@ export interface Message {
 export interface Option {
   text: string;
   value: string;
+}
+
+export interface ResponseOption {
+  text: string;
+  value: string;
+  description?: string;
 }
 
 export interface ToolCallRuntime {

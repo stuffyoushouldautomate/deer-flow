@@ -223,7 +223,39 @@ For `streamable_http` type:
 
 ---
 
+---
+
+### 5. n8n MCP Server
+
+Connect to your n8n automation workflows via MCP.
+
+**Prerequisites:** n8n workflow with MCP endpoint configured
+
+```json
+{
+  "mcpServers": {
+    "n8n-trade": {
+      "url": "https://your-n8n-instance.up.railway.app/mcp/trade",
+      "transport": "streamable_http",
+      "headers": {
+        "Authorization": "Bearer your-n8n-token"
+      }
+    }
+  }
+}
+```
+
+**Important Notes:**
+- The n8n workflow must be **active** for production URLs to work
+- Use `streamable_http` or `sse` transport for HTTP-based n8n endpoints
+- Bearer token authentication is required
+
+See [n8n MCP Setup Guide](n8n_mcp_setup.md) for detailed configuration.
+
+---
+
 ## Additional Resources
 
 - [MCP Official Documentation](https://modelcontextprotocol.io/)
 - [MCP Server Registry](https://github.com/modelcontextprotocol/servers)
+- [n8n MCP Setup Guide](n8n_mcp_setup.md)

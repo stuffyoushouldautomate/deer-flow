@@ -12,17 +12,14 @@
 
 **DeerFlow** (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is a community-driven Deep Research framework that builds upon the incredible work of the open source community. Our goal is to combine language models with specialized tools for tasks like web search, crawling, and Python code execution, while giving back to the community that made this possible.
 
-Currently, DeerFlow has officially entered the [FaaS Application Center of Volcengine](https://console.volcengine.com/vefaas/region:vefaas+cn-beijing/market). Users can experience it online through the [experience link](https://console.volcengine.com/vefaas/region:vefaas+cn-beijing/market/deerflow/?channel=github&source=deerflow) to intuitively feel its powerful functions and convenient operations. At the same time, to meet the deployment needs of different users, DeerFlow supports one-click deployment based on Volcengine. Click the [deployment link](https://console.volcengine.com/vefaas/region:vefaas+cn-beijing/application/create?templateId=683adf9e372daa0008aaed5c&channel=github&source=deerflow) to quickly complete the deployment process and start an efficient research journey.
+## Key Features
 
-DeerFlow has newly integrated the intelligent search and crawling toolset independently developed by BytePlus--[InfoQuest (supports free online experience)](https://docs.byteplus.com/en/docs/InfoQuest/What_is_Info_Quest)
-
-<a href="https://docs.byteplus.com/en/docs/InfoQuest/What_is_Info_Quest" target="_blank">
-  <img 
-    src="https://sf16-sg.tiktokcdn.com/obj/eden-sg/hubseh7bsbps/20251208-160108.png"   alt="infoquest_bannar" 
-  />
-</a>
-
-Please visit [our official website](https://deerflow.tech/) for more details.
+- 🔍 **Deep Market Research**: Comprehensive analysis of trading card markets, prices, and trends
+- 📊 **Real-Time State Management**: Powered by Rivet for accurate progress tracking
+- 💾 **Conversation Memory**: AutoMem integration for fine-tuning and optimization
+- 🎨 **Premium UI**: Sleek, modern interface optimized for collectors
+- 📱 **Mobile Ready**: PWA support and native mobile app (Expo)
+- 🚀 **One-Click Deployment**: Fully configured for Railway auto-deployment
 
 ## Demo
 
@@ -86,8 +83,8 @@ Make sure your system meets the following minimum requirements:
 
 ```bash
 # Clone the repository
-git clone https://github.com/bytedance/deer-flow.git
-cd deer-flow
+git clone https://github.com/yourusername/your-repo-name.git
+cd your-repo-name
 
 # Install dependencies, uv will take care of the python interpreter and venv creation, and install the required packages
 uv sync
@@ -531,7 +528,48 @@ docker compose up
 ```
 
 > [!WARNING]
-> If you want to deploy the deer flow into production environments, please add authentication to the website and evaluate your security check of the MCPServer and Python Repl. 
+> If you want to deploy the deer flow into production environments, please add authentication to the website and evaluate your security check of the MCPServer and Python Repl.
+
+## Railway Deployment
+
+DeerFlow supports one-click deployment to Railway with automatic service detection and configuration.
+
+### Quick Deploy
+
+1. **Connect Repository**: Go to [Railway](https://railway.app) and connect your GitHub repository
+2. **Auto-Detection**: Railway will automatically detect services based on `railway.json` files:
+   - Backend API (Python FastAPI)
+   - Frontend Web UI (Next.js)
+   - Rivet Server (State management)
+3. **Configure Services**: Add environment variables (see [Railway Deployment Guide](docs/railway_deployment.md))
+4. **Link Postgres**: Add Postgres service and link to Backend and Rivet services
+5. **Deploy**: Railway automatically deploys on every push
+
+### Services
+
+Railway will create these services automatically:
+
+- **Backend**: FastAPI server on port 8000
+- **Frontend**: Next.js app on port 3000
+- **Rivet**: State management server on port 6420
+- **Postgres**: Database for checkpointing and Rivet storage
+
+### Configuration
+
+See the complete [Railway Deployment Guide](docs/railway_deployment.md) for:
+- Environment variable setup
+- Service linking
+- Postgres configuration
+- Custom domains
+- Monitoring and troubleshooting
+
+### Railway-Specific Features
+
+- **Auto-scaling**: Services scale automatically based on traffic
+- **Zero-downtime deployments**: Rolling updates with health checks
+- **Built-in monitoring**: CPU, memory, and network metrics
+- **Custom domains**: Add your own domain with SSL
+- **Environment management**: Separate staging and production environments 
 
 ## Examples
 

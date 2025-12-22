@@ -1,0 +1,29 @@
+{
+  "name": "Trade Pro - Market Research",
+  "short_name": "Trade Pro",
+  "description": "Premium market research assistant for trading card games",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["finance", "productivity", "business"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "New Research",
+      "short_name": "Research",
+      "description": "Start a new market research",
+      "url": "/chat",
+      "icons": [{ "src": "/favicon.ico", "sizes": "48x48" }]
+    }
+  ]
+}
+

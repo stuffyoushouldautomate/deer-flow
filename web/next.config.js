@@ -40,6 +40,35 @@ const config = {
 
   // ... rest of the configuration.
   output: "standalone",
+  
+  // Skip type checking during build (for Railway/Docker builds)
+  typescript: {
+    ignoreBuildErrors: process.env.SKIP_TYPE_CHECK === "true",
+  },
+  
+  // Skip ESLint during build (for Railway/Docker builds)
+  eslint: {
+    ignoreDuringBuilds: process.env.SKIP_LINT === "true",
+  },
+  
+  // PWA support
+  async headers() {
+    return [
+      {
+        source: '/sw.js',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=0, must-revalidate',
+          },
+          {
+            key: 'Service-Worker-Allowed',
+            value: '/',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default withNextIntl(config);

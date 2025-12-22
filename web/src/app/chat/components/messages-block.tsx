@@ -97,7 +97,7 @@ export function MessagesBlock({ className }: { className?: string }) {
         <ConversationStarter onSend={handleSend} />
       )}
       {!isReplay ? (
-        <div className="relative flex h-42 shrink-0 pb-4">
+        <div className="relative flex h-42 shrink-0 pb-4 safe-area-bottom">
           <InputBox
             className="h-full w-full"
             responding={responding}

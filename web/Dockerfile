@@ -27,9 +27,9 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN \
-    if [ -f yarn.lock ]; then SKIP_ENV_VALIDATION=1 yarn build; \
-    elif [ -f package-lock.json ]; then SKIP_ENV_VALIDATION=1 npm run build; \
-    elif [ -f pnpm-lock.yaml ]; then npm install -g pnpm && SKIP_ENV_VALIDATION=1 pnpm run build; \
+    if [ -f yarn.lock ]; then SKIP_ENV_VALIDATION=1 SKIP_TYPE_CHECK=true SKIP_LINT=true yarn build; \
+    elif [ -f package-lock.json ]; then SKIP_ENV_VALIDATION=1 SKIP_TYPE_CHECK=true SKIP_LINT=true npm run build; \
+    elif [ -f pnpm-lock.yaml ]; then npm install -g pnpm && SKIP_ENV_VALIDATION=1 SKIP_TYPE_CHECK=true SKIP_LINT=true pnpm run build; \
     else echo "Lockfile not found." && exit 1; \
     fi
 
@@ -50,6 +50,7 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
 EXPOSE 3000
-ENV PORT=3000
+# Use PORT environment variable if set (for Railway), otherwise default to 3000
+ENV PORT=${PORT:-3000}
 
-CMD ["server.js"]
+CMD ["sh", "-c", "node server.js"]

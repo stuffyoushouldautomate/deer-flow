@@ -14,7 +14,9 @@ import { dark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 import { FavIcon } from "~/components/deer-flow/fav-icon";
 import Image from "~/components/deer-flow/image";
-import { LoadingAnimation } from "~/components/deer-flow/loading-animation";
+import { ImageGallery } from "~/components/deer-flow/image-gallery";
+import { DeepResearchLoader } from "~/components/deer-flow/deep-research-loader";
+import { useRivetSession } from "~/core/rivet/use-rivet-session";
 import { Markdown } from "~/components/deer-flow/markdown";
 import { RainbowText } from "~/components/deer-flow/rainbow-text";
 import { Tooltip } from "~/components/deer-flow/tooltip";
@@ -46,6 +48,7 @@ export function ResearchActivitiesBlock({
     state.researchActivityIds.get(researchId),
   )!;
   const ongoing = useStore((state) => state.ongoingResearchId === researchId);
+  const { sessionState, status: rivetStatus } = useRivetSession();
   
   return (
     <>
@@ -78,7 +81,13 @@ export function ResearchActivitiesBlock({
           },
         )}
       </ul>
-      {ongoing && <LoadingAnimation className="mx-4 my-12" />}
+      {ongoing && (
+        <DeepResearchLoader 
+          className="mx-4 my-12" 
+          rivetStatus={rivetStatus}
+          sessionState={sessionState}
+        />
+      )}
     </>
   );
 }
@@ -237,38 +246,20 @@ function WebSearchToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
                   </motion.li>
                 );
               })}
-            {imageResults
-              .slice(0, 10) // Limit displayed images for performance
-              .map((searchResult, i) => {
-                const shouldAnimate = i < 4; // Only animate first 4 images
-                return (
-                  <motion.li
-                    key={`search-result-${i}`}
-                    initial={shouldAnimate ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={shouldAnimate ? {
-                      duration: 0.15,
-                      delay: Math.min(i * 0.05, 0.2),
-                      ease: "easeOut",
-                    } : undefined}
-              >
-                <a
-                  className="flex flex-col gap-2 overflow-hidden rounded-md opacity-75 transition-opacity duration-300 hover:opacity-100"
-                  href={searchResult.image_url}
-                  target="_blank"
-                >
-                  <Image
-                    src={searchResult.image_url}
-                    alt={searchResult.image_description}
-                    className="bg-accent h-40 w-40 max-w-full rounded-md bg-cover bg-center bg-no-repeat"
-                    imageClassName="hover:scale-110"
-                    imageTransition
-                  />
-                </a>
-              </motion.li>
-                );
-              })}
           </ul>
+        )}
+        {/* Separate container for images - optimized gallery */}
+        {imageResults && imageResults.length > 0 && (
+          <div className="mt-4">
+            <ImageGallery
+              images={imageResults.map(img => ({
+                image_url: img.image_url,
+                image_description: img.image_description,
+              }))}
+              maxVisible={10}
+              className="mt-2"
+            />
+          </div>
         )}
       </div>
     </section>

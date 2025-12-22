@@ -1,91 +1,40 @@
 // Copyright (c) 2025 Bytedance Ltd. and/or its affiliates
 // SPDX-License-Identifier: MIT
 
-import {
-  Bird,
-  Microscope,
-  Podcast,
-  Usb,
-  User,
-  type LucideProps,
-} from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ForwardRefExoticComponent, RefAttributes } from "react";
-
-import { BentoCard, BentoGrid } from "~/components/magicui/bento-grid";
 
 import { SectionHeader } from "../components/section-header";
 
-type FeatureIcon = {
-  Icon: ForwardRefExoticComponent<
-    Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
-  >;
-  href: string;
-  className: string;
-};
-
-const featureIcons: Array<FeatureIcon> = [
-  {
-    Icon: Microscope,
-    href: "https://github.com/bytedance/deer-flow/blob/main/src/tools",
-    className: "lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-3",
-  },
-  {
-    Icon: User,
-    href: "https://github.com/bytedance/deer-flow/blob/main/src/graph/nodes.py",
-    className: "lg:col-start-1 lg:col-end-2 lg:row-start-3 lg:row-end-4",
-  },
-  {
-    Icon: Bird,
-    href: "https://www.langchain.com/",
-    className: "lg:col-start-2 lg:col-end-3 lg:row-start-1 lg:row-end-2",
-  },
-  {
-    Icon: Usb,
-    href: "https://github.com/bytedance/deer-flow/blob/main/src/graph/nodes.py",
-    className: "lg:col-start-2 lg:col-end-3 lg:row-start-2 lg:row-end-3",
-  },
-  {
-    Icon: Podcast,
-    href: "https://github.com/bytedance/deer-flow/blob/main/src/podcast",
-    className: "lg:col-start-2 lg:col-end-3 lg:row-start-3 lg:row-end-4",
-  },
-];
-
 export function CoreFeatureSection() {
   const t = useTranslations("landing.coreFeatures");
-  const tCommon = useTranslations("common");
   const features = t.raw("features") as Array<{
     name: string;
     description: string;
   }>;
 
   return (
-    <section className="relative flex w-full flex-col content-around items-center justify-center">
+    <section className="relative flex w-full flex-col content-around items-center justify-center py-20">
       <SectionHeader
         anchor="core-features"
         title={t("title")}
         description={t("description")}
       />
-      <BentoGrid className="w-3/4 lg:grid-cols-2 lg:grid-rows-3">
-        {features.map((feature, index) => {
-          const iconData = featureIcons[index];
-          return iconData ? (
-            <BentoCard
-              key={feature.name}
-              {...iconData}
-              {...feature}
-              background={
-                <img
-                  alt="background"
-                  className="absolute -top-20 -right-20 opacity-60"
-                />
-              }
-              cta={tCommon("learnMore")}
-            />
-          ) : null;
-        })}
-      </BentoGrid>
+      <div className="grid w-full max-w-6xl grid-cols-1 gap-6 px-4 md:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+          <div
+            key={feature.name}
+            className="group relative overflow-hidden rounded-2xl border border-border/40 bg-card/50 p-8 backdrop-blur-sm transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg"
+          >
+            <h3 className="mb-3 text-xl font-semibold tracking-tight">
+              {feature.name}
+            </h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              {feature.description}
+            </p>
+            <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

@@ -26,4 +26,5 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 EXPOSE 8000
 
 # Run the application.
-CMD ["uv", "run", "python", "server.py", "--host", "0.0.0.0", "--port", "8000"]
+# Use PORT environment variable if set (for Railway), otherwise default to 8000
+CMD ["sh", "-c", "uv run python server.py --host 0.0.0.0 --port ${PORT:-8000}"]

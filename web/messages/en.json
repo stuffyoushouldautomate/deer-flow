@@ -3,7 +3,7 @@
     "cancel": "Cancel",
     "save": "Save",
     "settings": "Settings",
-    "getStarted": "Get Started",
+    "getStarted": "Start Research",
     "learnMore": "Learn More",
     "starOnGitHub": "Star on GitHub",
     "send": "Send",
@@ -12,25 +12,25 @@
     "noResult": "No result"
   },
   "messageInput": {
-    "placeholder": "What can I do for you?",
-    "placeholderWithRag": "What can I do for you? \nYou may refer to RAG resources by using @."
+    "placeholder": "Ask about any card, set, or market trend...",
+    "placeholderWithRag": "Ask about any card, set, or market trend... \nYou may refer to your collection by using @."
   },
   "header": {
-    "title": "DeerFlow"
+    "title": "Trade™"
   },
   "hero": {
-    "title": "Deep Research",
-    "subtitle": "at Your Fingertips",
-    "description": "Meet DeerFlow, your personal Deep Research assistant. With powerful tools like search engines, web crawlers, Python and MCP services, it delivers instant insights, comprehensive reports, and even captivating podcasts.",
-    "footnote": "* DEER stands for Deep Exploration and Efficient Research."
+    "title": "Your Market Research",
+    "subtitle": "Butler",
+    "description": "Trade™ is your premium market research assistant for trading card games. Get comprehensive insights, price analysis, and market trends. You make the decisions—we provide the intelligence.",
+    "footnote": "Premium market intelligence for serious collectors."
   },
   "settings": {
-    "title": "DeerFlow Settings",
-    "description": "Manage your DeerFlow settings here.",
+    "title": "Trade™ Settings",
+    "description": "Manage your Trade™ settings here.",
     "addServers": "Add Servers",
     "cancel": "Cancel",
     "addNewMCPServers": "Add New MCP Servers",
-    "mcpConfigDescription": "DeerFlow uses the standard JSON MCP config to create a new server.",
+    "mcpConfigDescription": "Trade™ uses the standard JSON MCP config to create a new server.",
     "pasteConfigBelow": "Paste your config below and click \"Add\" to add new servers.",
     "rag": {
       "title": "Resources",
@@ -61,7 +61,7 @@
     },
     "mcp": {
       "title": "MCP Servers",
-      "description": "The Model Context Protocol boosts DeerFlow by integrating external tools for tasks like private domain searches, web browsing, food ordering, and more. Click here to",
+      "description": "The Model Context Protocol boosts Trade™ by integrating external tools for tasks like private domain searches, web browsing, and more. Click here to",
       "learnMore": "learn more about MCP.",
       "enableDisable": "Enable/disable server",
       "deleteServer": "Delete server",
@@ -82,62 +82,62 @@
       "writingStyle": "Writing Style",
       "chooseTitle": "Choose Writing Style",
       "chooseDesc": "Select the writing style for your research reports. Different styles are optimized for different audiences and purposes.",
-      "academic": "Academic",
-      "academicDesc": "Formal, objective, and analytical with precise terminology",
-      "popularScience": "Popular Science",
-      "popularScienceDesc": "Engaging and accessible for general audience",
-      "news": "News",
-      "newsDesc": "Factual, concise, and impartial journalistic style",
-      "socialMedia": "Social Media",
-      "socialMediaDesc": "Concise, attention-grabbing, and shareable",
-      "strategicInvestment": "Strategic Investment",
-      "strategicInvestmentDesc": "Deep, comprehensive analysis for strategic investment institutions with actionable insights"
+      "academic": "Collector's Guide",
+      "academicDesc": "Comprehensive, detailed analysis with grading standards, condition factors, and market terminology for serious collectors",
+      "popularScience": "Beginner Friendly",
+      "popularScienceDesc": "Clear, accessible explanations perfect for new collectors learning about card values and market trends",
+      "news": "Market Update",
+      "newsDesc": "Timely, factual reporting on price movements, auction results, and breaking news in the trading card market",
+      "socialMedia": "Quick Insights",
+      "socialMediaDesc": "Bite-sized, shareable highlights perfect for social platforms and quick market snapshots",
+      "strategicInvestment": "Investment Analysis",
+      "strategicInvestmentDesc": "Deep financial analysis with ROI projections, risk assessment, and portfolio recommendations for card investors"
     }
   },
   "footer": {
-    "quote": "Originated from Open Source, give back to Open Source.",
+    "quote": "Premium market intelligence for serious collectors.",
     "license": "Licensed under MIT License",
-    "copyright": "DeerFlow"
+    "copyright": "Trade™"
   },
   "chat": {
     "page": {
-      "loading": "Loading DeerFlow...",
+      "loading": "Loading Trade™...",
       "welcomeUser": "Welcome, {username}",
-      "starOnGitHub": "Star DeerFlow on GitHub"
+      "starOnGitHub": "Star Trade™ on GitHub"
     },
     "welcome": {
-      "greeting": "👋 Hello, there!",
-      "description": "Welcome to 🦌 DeerFlow, a deep research assistant built on cutting-edge language models, helps you search on web, browse information, and handle complex tasks."
+      "greeting": "Welcome to Trade",
+      "description": "Your premium market research assistant for trading card games. Ask about any card, set, price trends, or market analysis. You're in control—we provide the insights."
     },
     "conversationStarters": [
-      "How many times taller is the Eiffel Tower than the tallest building in the world?",
-      "How many years does an average Tesla battery last compared to a gasoline engine?",
-      "How many liters of water are required to produce 1 kg of beef?",
-      "How many times faster is the speed of light compared to the speed of sound?"
+      "What's the current market value of a PSA 10 Charizard from Base Set?",
+      "Analyze the price trends for Magic: The Gathering's Black Lotus over the past year",
+      "Compare the investment potential of Pokemon vs. Yu-Gi-Oh! cards",
+      "What are the most valuable cards in the latest MTG set?"
     ],
     "inputBox": {
-      "deepThinking": "Deep Thinking",
+      "deepThinking": "Deep Analysis",
       "deepThinkingTooltip": {
-        "title": "Deep Thinking Mode: {status}",
-        "description": "When enabled, DeerFlow will use reasoning model ({model}) to generate more thoughtful plans."
+        "title": "Deep Analysis Mode: {status}",
+        "description": "When enabled, Trade™ will use reasoning model ({model}) to generate more thorough market analysis."
       },
-      "investigation": "Investigation",
+      "investigation": "Market Investigation",
       "investigationTooltip": {
-        "title": "Investigation Mode: {status}",
-        "description": "When enabled, DeerFlow will perform a quick search before planning. This is useful for researches related to ongoing events and news."
+        "title": "Market Investigation Mode: {status}",
+        "description": "When enabled, Trade™ will perform a quick market search before planning. This is useful for current market conditions and recent price movements."
       },
       "enhancePrompt": "Enhance prompt with AI",
       "on": "On",
       "off": "Off"
     },
     "research": {
-      "deepResearch": "Deep Research",
-      "researching": "Researching...",
-      "generatingReport": "Generating report...",
-      "reportGenerated": "Report generated",
+      "deepResearch": "Market Research",
+      "researching": "Researching market...",
+      "generatingReport": "Generating market report...",
+      "reportGenerated": "Market report generated",
       "open": "Open",
       "close": "Close",
-      "deepThinking": "Deep Thinking",
+      "deepThinking": "Deep Analysis",
       "report": "Report",
       "activities": "Activities",
       "generatePodcast": "Generate podcast",
@@ -165,9 +165,9 @@
     },
     "messages": {
       "replaying": "Replaying",
-      "replayDescription": "DeerFlow is now replaying the conversation...",
+      "replayDescription": "Trade™ is now replaying the conversation...",
       "replayHasStopped": "The replay has been stopped.",
-      "replayModeDescription": "You're now in DeerFlow's replay mode. Click the \"Play\" button on the right to start.",
+      "replayModeDescription": "You're now in Trade™'s replay mode. Click the \"Play\" button on the right to start.",
       "play": "Play",
       "fastForward": "Fast Forward",
       "demoNotice": "* This site is for demo purposes only. If you want to try your own question, please",
@@ -183,78 +183,78 @@
   },
   "landing": {
     "caseStudies": {
-      "title": "Case Studies",
-      "description": "See DeerFlow in action through replays.",
-      "clickToWatch": "Click to watch replay",
+      "title": "Market Insights",
+      "description": "See Trade™ in action with real market research examples.",
+      "clickToWatch": "View Research",
       "cases": [
         {
-          "title": "How tall is Eiffel Tower compared to tallest building?",
-          "description": "The research compares the heights and global significance of the Eiffel Tower and Burj Khalifa, and uses Python code to calculate the multiples."
+          "title": "PSA 10 Charizard Market Analysis",
+          "description": "Comprehensive analysis of Charizard card values, price trends, and investment potential across different sets and conditions."
         },
         {
-          "title": "What are the top trending repositories on GitHub?",
-          "description": "The research utilized MCP services to identify the most popular GitHub repositories and documented them in detail using search engines."
+          "title": "Magic: The Gathering Reserved List Trends",
+          "description": "Deep dive into the Reserved List cards, their historical performance, and future outlook for collectors and investors."
         },
         {
-          "title": "Write an article about Nanjing's traditional dishes",
-          "description": "The study vividly showcases Nanjing's famous dishes through rich content and imagery, uncovering their hidden histories and cultural significance."
+          "title": "Pokemon vs. Yu-Gi-Oh! Investment Comparison",
+          "description": "Detailed comparison of investment potential, market stability, and growth trends between Pokemon and Yu-Gi-Oh! trading cards."
         },
         {
-          "title": "How to decorate a small rental apartment?",
-          "description": "The study provides readers with practical and straightforward methods for decorating apartments, accompanied by inspiring images."
+          "title": "Modern MTG Set Value Analysis",
+          "description": "Analysis of recent Magic: The Gathering sets, identifying high-value cards and market opportunities for collectors."
         },
         {
-          "title": "Introduce the movie 'Léon: The Professional'",
-          "description": "The research provides a comprehensive introduction to the movie 'Léon: The Professional', including its plot, characters, and themes."
+          "title": "Sports Card Market Trends 2024",
+          "description": "Comprehensive overview of the sports card market, including key players, sets, and investment strategies."
         },
         {
-          "title": "How do you view the takeaway war in China? (in Chinese)",
-          "description": "The research analyzes the intensifying competition between JD and Meituan, highlighting their strategies, technological innovations, and challenges."
+          "title": "Graded Card Premium Analysis",
+          "description": "Research on how card grading affects market value, including PSA, BGS, and CGC premium analysis across different games."
         },
         {
-          "title": "Are ultra-processed foods linked to health?",
-          "description": "The research examines the health risks of rising ultra-processed food consumption, urging more research on long-term effects and individual differences."
+          "title": "Vintage Card Market Outlook",
+          "description": "Analysis of vintage trading card markets, identifying trends, opportunities, and risks for serious collectors."
         },
         {
-          "title": "Write an article on \"Would you insure your AI twin?\"",
-          "description": "The research explores the concept of insuring AI twins, highlighting their benefits, risks, ethical considerations, and the evolving regulatory."
+          "title": "Sealed Product Investment Strategy",
+          "description": "Research on sealed product investment potential, comparing booster boxes, cases, and special edition products across TCGs."
         }
       ]
     },
     "coreFeatures": {
-      "title": "Core Features",
-      "description": "Find out what makes DeerFlow effective.",
+      "title": "Why Trade™",
+      "description": "Premium market intelligence designed for serious collectors.",
       "features": [
         {
-          "name": "Dive Deeper and Reach Wider",
-          "description": "Unlock deeper insights with advanced tools. Our powerful search + crawling and Python tools gathers comprehensive data, delivering in-depth reports to enhance your study."
+          "name": "Comprehensive Market Research",
+          "description": "Get deep insights into card values, price trends, and market conditions. Our research engine gathers data from multiple sources to deliver comprehensive market intelligence."
         },
         {
-          "name": "Human-in-the-loop",
-          "description": "Refine your research plan, or adjust focus areas all through simple natural language."
+          "name": "You're In Control",
+          "description": "Refine your research focus, adjust analysis parameters, or explore different angles—all through simple natural language. You make the decisions."
         },
         {
-          "name": "Lang Stack",
-          "description": "Build with confidence using the LangChain and LangGraph frameworks."
+          "name": "Premium Intelligence",
+          "description": "Built on cutting-edge AI technology to provide accurate, up-to-date market analysis and insights you can trust."
         },
         {
-          "name": "MCP Integrations",
-          "description": "Supercharge your research workflow and expand your toolkit with seamless MCP integrations."
+          "name": "Multi-Source Data",
+          "description": "Aggregates information from auction sites, marketplaces, forums, and price databases to give you the complete picture."
         },
         {
-          "name": "Podcast Generation",
-          "description": "Instantly generate podcasts from reports. Perfect for on-the-go learning or sharing findings effortlessly."
+          "name": "Visual Reports",
+          "description": "Get beautifully formatted reports with images, charts, and comprehensive analysis. Perfect for making informed collecting decisions."
         }
       ]
     },
     "multiAgent": {
-      "title": "Multi-Agent Architecture",
-      "description": "Experience the agent teamwork with our Supervisor + Handoffs design pattern."
+      "title": "Intelligent Research System",
+      "description": "Our multi-agent system ensures thorough, accurate market research through specialized analysis."
     },
     "joinCommunity": {
-      "title": "Join the DeerFlow Community",
-      "description": "Contribute brilliant ideas to shape the future of DeerFlow. Collaborate, innovate, and make impacts.",
-      "contributeNow": "Contribute Now"
+      "title": "Start Your Research",
+      "description": "Get instant market intelligence for any trading card game. Make informed decisions with comprehensive research at your fingertips.",
+      "contributeNow": "Get Started"
     }
   }
 }
