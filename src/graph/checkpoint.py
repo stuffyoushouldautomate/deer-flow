@@ -46,14 +46,16 @@ class ChatStreamManager:
         self.store = InMemoryStore()
         self.checkpoint_saver = checkpoint_saver
         # Use provided URI or fall back to environment variable or default
-        self.db_uri = db_uri
+        self.db_uri = db_uri or get_str_env(
+            "LANGGRAPH_CHECKPOINT_DB_URL", "mongodb://localhost:27017"
+        )
 
         # Initialize database connections
         self.mongo_client = None
         self.mongo_db = None
         self.postgres_conn = None
 
-        if self.checkpoint_saver:
+        if self.checkpoint_saver and self.db_uri:
             if self.db_uri.startswith("mongodb://"):
                 self._init_mongodb()
             elif self.db_uri.startswith("postgresql://") or self.db_uri.startswith(
@@ -72,7 +74,12 @@ class ChatStreamManager:
         """Initialize MongoDB connection."""
 
         try:
-            self.mongo_client = MongoClient(self.db_uri)
+            self.mongo_client = MongoClient(
+                self.db_uri,
+                serverSelectionTimeoutMS=2000,
+                connectTimeoutMS=2000,
+                socketTimeoutMS=2000,
+            )
             self.mongo_db = self.mongo_client.checkpointing_db
             # Test connection
             self.mongo_client.admin.command("ping")
@@ -84,7 +91,11 @@ class ChatStreamManager:
         """Initialize PostgreSQL connection and create table if needed."""
 
         try:
-            self.postgres_conn = psycopg.connect(self.db_uri, row_factory=dict_row)
+            self.postgres_conn = psycopg.connect(
+                self.db_uri,
+                row_factory=dict_row,
+                connect_timeout=3,
+            )
             self.logger.info("Successfully connected to PostgreSQL")
             self._create_chat_streams_table()
         except Exception as e:

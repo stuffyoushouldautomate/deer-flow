@@ -511,18 +511,6 @@ async def _stream_graph_events(
         )
 
 
-async def _initialize_rivet_session(thread_id: str, topic: str, locale: str = "en-US"):
-    """Initialize Rivet session if enabled."""
-    try:
-        from src.integrations.rivet_client import get_rivet_client
-        rivet_client = get_rivet_client()
-        if rivet_client:
-            await rivet_client.initialize_session(thread_id, topic, locale)
-            logger.info(f"Initialized Rivet session for thread {thread_id}")
-    except Exception as e:
-        logger.warning(f"Failed to initialize Rivet session: {e}")
-
-
 async def _astream_workflow_generator(
     messages: List[dict],
     thread_id: str,
@@ -571,9 +559,6 @@ async def _astream_workflow_generator(
     clarified_research_topic = clarified_topic or latest_message_content
     safe_topic = sanitize_user_content(clarified_research_topic)
     logger.debug(f"[{safe_thread_id}] Clarified research topic: {safe_topic}")
-
-    # Initialize Rivet session if enabled
-    await _initialize_rivet_session(thread_id, clarified_research_topic, locale)
 
     # Prepare workflow input
     logger.debug(f"[{safe_thread_id}] Preparing workflow input")
@@ -691,11 +676,15 @@ def _make_event(event_type: str, data: dict[str, any]):
         json_data = json.dumps(data, ensure_ascii=False)
 
         finish_reason = data.get("finish_reason", "")
-        chat_stream_message(
-            data.get("thread_id", ""),
-            f"event: {event_type}\ndata: {json_data}\n\n",
-            finish_reason,
-        )
+        try:
+            chat_stream_message(
+                data.get("thread_id", ""),
+                f"event: {event_type}\ndata: {json_data}\n\n",
+                finish_reason,
+            )
+        except Exception as e:
+            # Streaming must never depend on optional checkpoint persistence.
+            logger.warning("Failed to persist stream message: %s", e)
 
         return f"event: {event_type}\ndata: {json_data}\n\n"
     except (TypeError, ValueError) as e:
@@ -758,7 +747,7 @@ async def text_to_speech(request: TTSRequest):
     if not app_id:
         raise HTTPException(
             status_code=400,
-            detail="Either ELEVENLABS_API_KEY or VOLCENGINE_TTS_APPID must be set",
+            detail="VOLCENGINE_TTS_APPID is not set",
         )
     access_token = get_str_env("VOLCENGINE_TTS_ACCESS_TOKEN", "")
     if not access_token:

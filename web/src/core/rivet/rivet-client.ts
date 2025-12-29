@@ -27,11 +27,10 @@ export interface ResearchSessionState {
   autoAcceptedPlan: boolean;
 }
 
-// Get Rivet URL from validated environment or use default
-const getRivetUrl = () => {
-  if (typeof window === "undefined") return "http://localhost:6420";
-  // Use validated env variable, fallback to localhost for development
-  return env.NEXT_PUBLIC_RIVET_URL || "http://localhost:6420";
+// Rivet is optional. If `NEXT_PUBLIC_RIVET_URL` is not set, disable Rivet integration.
+const getRivetUrl = (): string | null => {
+  if (typeof window === "undefined") return null;
+  return env.NEXT_PUBLIC_RIVET_URL || null;
 };
 
 const RIVET_URL = getRivetUrl();
@@ -39,8 +38,9 @@ const RIVET_URL = getRivetUrl();
 // Create Rivet client (using any for now since we can't import the registry type directly)
 // The client will be properly typed at runtime based on the server's registry
 // Configure with namespace to match server configuration
-export const rivetClient = typeof window !== "undefined" 
-  ? createClient<any>(RIVET_URL, {
-      namespace: "trade", // Match the server's namespace configuration
-    })
-  : null;
+export const rivetClient =
+  typeof window !== "undefined" && RIVET_URL
+    ? createClient<any>(RIVET_URL, {
+        namespace: "trade", // Match the server's namespace configuration
+      })
+    : null;

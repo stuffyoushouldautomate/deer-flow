@@ -261,37 +261,6 @@ def background_investigation_node(state: State, config: RunnableConfig):
     }
 
 
-def _update_rivet_state(thread_id: str, action: str, data: dict):
-    """Helper to update Rivet state in background thread."""
-    import asyncio
-    import threading
-    
-    def run_async():
-        try:
-            from src.integrations.rivet_client import get_rivet_client
-            rivet_client = get_rivet_client()
-            if not rivet_client:
-                return
-            
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            try:
-                if action == "updatePlan":
-                    loop.run_until_complete(rivet_client.update_plan(thread_id, data["plan"]))
-                elif action == "updateStatus":
-                    loop.run_until_complete(rivet_client.update_status(thread_id, data["status"]))
-                elif action == "addObservation":
-                    loop.run_until_complete(rivet_client.add_observation(thread_id, data["observation"]))
-            finally:
-                loop.close()
-        except Exception as e:
-            logger.warning(f"Failed to update Rivet state: {e}")
-    
-    # Run in background thread to avoid blocking
-    thread = threading.Thread(target=run_async, daemon=True)
-    thread.start()
-
-
 def planner_node(
     state: State, config: RunnableConfig
 ) -> Command[Literal["human_feedback", "reporter"]]:
@@ -401,16 +370,7 @@ def planner_node(
     if isinstance(curr_plan, dict) and curr_plan.get("has_enough_context"):
         logger.info("Planner response has enough context.")
         new_plan = Plan.model_validate(curr_plan)
-        
-        # Update Rivet state with new plan
-        thread_id = config.get("configurable", {}).get("thread_id") or config.get("thread_id", "")
-        if thread_id:
-            try:
-                _update_rivet_state(thread_id, "updatePlan", {"plan": new_plan})
-                _update_rivet_state(thread_id, "updateStatus", {"status": "planning"})
-            except Exception as e:
-                logger.warning(f"Failed to schedule Rivet update: {e}")
-        
+
         return Command(
             update={
                 "messages": [AIMessage(content=full_response, name="planner")],
@@ -419,16 +379,6 @@ def planner_node(
             },
             goto="reporter",
         )
-    
-    # Update Rivet state with plan (even if needs feedback)
-    thread_id = config.get("configurable", {}).get("thread_id") or config.get("thread_id", "")
-    if thread_id and isinstance(curr_plan, dict):
-        try:
-            new_plan = Plan.model_validate(curr_plan)
-            _update_rivet_state(thread_id, "updatePlan", {"plan": new_plan})
-            _update_rivet_state(thread_id, "updateStatus", {"status": "planning"})
-        except Exception as e:
-            logger.warning(f"Failed to schedule Rivet update: {e}")
     
     return Command(
         update={
@@ -566,15 +516,6 @@ def human_feedback_node(
     # Only override locale if new_plan provides a valid value, otherwise use preserved locale
     if new_plan.get("locale"):
         update_dict["locale"] = new_plan["locale"]
-    
-    # Update Rivet state when plan is accepted and research starts
-    thread_id = config.get("configurable", {}).get("thread_id") or config.get("thread_id", "")
-    if thread_id:
-        try:
-            _update_rivet_state(thread_id, "updatePlan", {"plan": Plan.model_validate(new_plan)})
-            _update_rivet_state(thread_id, "updateStatus", {"status": "researching"})
-        except Exception as e:
-            logger.warning(f"Failed to update Rivet state: {e}")
     
     return Command(
         update=update_dict,
