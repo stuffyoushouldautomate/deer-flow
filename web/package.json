@@ -68,7 +68,7 @@
     "jspdf": "^3.0.4",
     "katex": "^0.16.21",
     "lowlight": "^3.3.0",
-    "lru-cache": "^11.1.0",
+    "lru-cache": "^11.2.4",
     "lucide-react": "^0.487.0",
     "marked": "^17.0.1",
     "motion": "^12.7.4",
