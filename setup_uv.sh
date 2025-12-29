@@ -18,7 +18,8 @@ else
     curl -LsSf https://astral.sh/uv/install.sh | sh
     
     # Add uv to PATH for current session
-    export PATH="$HOME/.cargo/bin:$PATH"
+    export PATH="$HOME/.local/bin:$PATH"
+    source $HOME/.local/bin/env 2>/dev/null || true
     
     # Check if installation was successful
     if command -v uv &> /dev/null; then
@@ -26,7 +27,7 @@ else
         uv --version
     else
         echo "⚠️  uv may need to be added to PATH"
-        echo "   Add this to your ~/.zshrc: export PATH=\"\$HOME/.cargo/bin:\$PATH\""
+        echo "   Add this to your ~/.zshrc: export PATH=\"\$HOME/.local/bin:\$PATH\""
         echo "   Then run: source ~/.zshrc"
         exit 1
     fi
